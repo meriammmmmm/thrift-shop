@@ -1,5 +1,6 @@
 import { Product } from '../app/types';
 import { Slot, toSlot } from './styleMatching';
+import { BACKUP_API_URL } from './backupApi';
 
 /** The four (plus dress) slots the board can hold. */
 export type LookState = Partial<Record<Slot, Product>>;
@@ -255,6 +256,22 @@ function apiLookToDefinition(raw: any, apiBaseUrl: string): LookDefinition {
  * wedged endpoint must never keep the page waiting.
  */
 export async function fetchLooks(apiBaseUrl: string, companyId: number): Promise<LookDefinition[]> {
+  try {
+    return await fetchLooksFrom(apiBaseUrl, companyId);
+  } catch {
+    // The first backend was unreachable — the second one holds a copy of the
+    // same looks, so the gallery can still show something.
+    try {
+      return await fetchLooksFrom(BACKUP_API_URL, companyId);
+    } catch {
+      return [];
+    }
+  }
+}
+
+async function fetchLooksFrom(apiBaseUrl: string, companyId: number): Promise<LookDefinition[]> {
+  // Every attempt gets its own deadline: a request that was cut off for
+  // running too long cannot be the one that is tried again.
   const controller = new AbortController();
   const deadline = setTimeout(() => controller.abort(), LOOKS_TIMEOUT_MS);
 
@@ -263,12 +280,10 @@ export async function fetchLooks(apiBaseUrl: string, companyId: number): Promise
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
     });
-    if (!res.ok) return [];
+    if (!res.ok) throw new Error(`Backend request failed: ${res.status}`);
     const data = await res.json();
     const list = Array.isArray(data.looks) ? data.looks : [];
     return list.map((raw: any) => apiLookToDefinition(raw, apiBaseUrl));
-  } catch {
-    return [];
   } finally {
     clearTimeout(deadline);
   }

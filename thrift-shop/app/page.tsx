@@ -14,6 +14,7 @@ import SafeImage, { normalizeImageList } from './components/SafeImage';
 import { buildBrandIndex } from '../lib/brands';
 import { compareByShopOrder } from '../lib/productOrder';
 import { fetchVideos, ShopVideo } from '../lib/videos';
+import { BACKUP_API_URL } from '../lib/backupApi';
 import VideoSection from './components/VideoSection';
 import StyleBoard from './components/StyleBoard';
 import LookGallery from './components/LookGallery';
@@ -314,21 +315,31 @@ export default function Home() {
   };
 
   const loadTestimonials = async (companyId: string) => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
+    // The visitor key tells the API which votes are this browser's, so the
+    // "helpful" button comes back already pressed for a review that was
+    // voted for before.
+    const visitorKey = getVisitorKey();
+    const headers = visitorKey ? { 'x-visitor-key': visitorKey } : undefined;
+
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
-      // The visitor key tells the API which votes are this browser's, so the
-      // "helpful" button comes back already pressed for a review that was
-      // voted for before.
-      const visitorKey = getVisitorKey();
-      const response = await fetch(`${API_URL}/testimonials/active?companyId=${companyId}`, {
-        headers: visitorKey ? { 'x-visitor-key': visitorKey } : undefined,
-      });
+      const response = await fetch(`${API_URL}/testimonials/active?companyId=${companyId}`, { headers });
       if (response.ok) {
         const data = await response.json();
         setTestimonials(data.testimonials || []);
       }
     } catch (error) {
-      console.error('Failed to load testimonials:', error);
+      // The first backend was unreachable — the second one holds a copy of
+      // the same reviews.
+      try {
+        const response = await fetch(`${BACKUP_API_URL}/testimonials/active?companyId=${companyId}`, { headers });
+        if (response.ok) {
+          const data = await response.json();
+          setTestimonials(data.testimonials || []);
+        }
+      } catch (backupError) {
+        console.error('Failed to load testimonials:', error, backupError);
+      }
     }
   };
 
