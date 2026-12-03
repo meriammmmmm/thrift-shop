@@ -738,8 +738,6 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
     }
   ];
 
-  console.log('Page rendering - products:', products.length);
-
   return (
     <div className="min-h-screen bg-white">
 

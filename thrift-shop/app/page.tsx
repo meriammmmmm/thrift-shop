@@ -837,8 +837,6 @@ export default function Home() {
     );
   }
 
-  console.log('Page rendering - loading:', loading, 'products:', products.length);
-
   return (
     <div className="min-h-screen bg-white">
       <ScrollProgress />
