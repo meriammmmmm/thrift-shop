@@ -145,6 +145,15 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
    * presses it should not be left wondering.
    */
   const [failed, setFailed] = useState<Record<number, boolean>>({});
+  /**
+   * The clips the browser has actually got.
+   *
+   * A clip that has not loaded yet has nothing to control — no frame, no
+   * sound, nothing to pause. Offering its buttons anyway is what makes a
+   * visitor press "play" on a clip that cannot play. So the buttons wait
+   * for the clip to arrive, and a clip that never arrives keeps no button.
+   */
+  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -426,6 +435,11 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
                         current[video.id] ? current : { ...current, [video.id]: true }
                       )
                     }
+                    onCanPlay={() =>
+                      setLoaded((current) =>
+                        current[video.id] ? current : { ...current, [video.id]: true }
+                      )
+                    }
                     onLoadedData={(event) => {
                       /**
                        * A clip that is not playing still shows its first
@@ -441,6 +455,9 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
                           // A clip that is not ready yet cannot be rewound.
                         }
                       }
+                      setLoaded((current) =>
+                        current[video.id] ? current : { ...current, [video.id]: true }
+                      );
                     }}
                     onError={(event) => {
                       // A clip the phone cannot play leaves the still showing.
@@ -463,7 +480,11 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
                   {/* The controls of the clip — only while the clip can play */}
                   <div
                     className="absolute top-3 right-3 flex items-center gap-2"
-                    style={failed[video.id] ? { display: 'none' } : undefined}
+                    style={
+                      failed[video.id] || !loaded[video.id]
+                        ? { display: 'none' }
+                        : undefined
+                    }
                     onClick={(event) => event.stopPropagation()}
                   >
                     {/* The sound */}
