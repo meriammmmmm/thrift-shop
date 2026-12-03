@@ -315,7 +315,7 @@ export default function Home() {
 
   const loadTestimonials = async (companyId: string) => {
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
       // The visitor key tells the API which votes are this browser's, so the
       // "helpful" button comes back already pressed for a review that was
       // voted for before.

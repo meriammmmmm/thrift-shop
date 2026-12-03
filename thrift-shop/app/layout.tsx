@@ -81,8 +81,8 @@ export default function RootLayout({
          * connection to it is opened while the page is still being drawn
          * instead of when the products are asked for.
          */}
-        <link rel="preconnect" href="https://backend-wild-skylark-9834.fly.dev" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://backend-wild-skylark-9834.fly.dev" />
+        <link rel="preconnect" href="https://thrift-shop-api.vercel.app" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://thrift-shop-api.vercel.app" />
         <style>{`
           link[rel="icon"], link[rel="apple-touch-icon"] {
             border-radius: 50%;

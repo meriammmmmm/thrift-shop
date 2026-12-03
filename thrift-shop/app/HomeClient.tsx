@@ -244,7 +244,7 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
 
   const loadTestimonials = async (companyId: string) => {
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
       const visitorKey = getVisitorKey();
       const response = await fetch(`${API_URL}/testimonials/active?companyId=${companyId}`, {
         headers: visitorKey ? { 'x-visitor-key': visitorKey } : undefined,

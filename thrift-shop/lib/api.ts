@@ -7,8 +7,10 @@ import {
 import { getVisitorKey } from './visitor';
 
 // The Railway app this used to point at has been deleted (every route now
-// answers "Application not found"), so the live backend is the fly.dev host.
-const BACKEND_URL = 'https://backend-wild-skylark-9834.fly.dev/api';
+// answers "Application not found"), and the Fly.io account that answered next
+// was suspended for non-payment. The API now lives on Vercel, beside its
+// database, so the shop and its catalogue are never far apart.
+const BACKEND_URL = 'https://thrift-shop-api.vercel.app/api';
 
 // Ensure the URL is absolute and properly formatted
 const getApiBaseUrl = () => {

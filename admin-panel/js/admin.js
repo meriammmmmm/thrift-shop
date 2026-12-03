@@ -1,5 +1,7 @@
 // Admin Panel JavaScript
-const API_BASE_URL = 'https://mery-rose-backend.onrender.com'; // Direct backend connection
+// The panel talks to the shop's API directly. That API now lives on Vercel,
+// beside its database.
+const API_BASE_URL = 'https://thrift-shop-api.vercel.app'; // Direct backend connection
 let authToken = localStorage.getItem('admin-token');
 let currentUser = null;
 let currentThemeData = null;

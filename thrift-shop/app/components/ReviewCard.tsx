@@ -38,7 +38,7 @@ interface ReviewCardProps {
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
-  'https://backend-wild-skylark-9834.fly.dev/api';
+  'https://thrift-shop-api.vercel.app/api';
 
 /**
  * The generic title a customer review gets when the reviewer did not write

@@ -51,3 +51,8 @@ temp/
 # SQLite sidecar files — they belong to the running database, not to the repo
 *.db-shm
 *.db-wal
+
+# Blob upload markers and the map they build — the catalogue's addresses are
+# rebuilt by backend/scripts/upload-images-to-blob.js, not stored in the repo
+supabase-backup/product_images/*.uploaded
+supabase-backup/blob-image-map.json

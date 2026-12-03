@@ -13,7 +13,7 @@ interface ReviewDialogProps {
   companyId?: number | null;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
 
 const MAX_MESSAGE = 800;
 const MAX_TITLE = 80;

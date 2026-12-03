@@ -4,3 +4,5 @@ node_modules/
 database/*.db
 database/*.db-journal
 .DS_Store
+.vercel
+.env*

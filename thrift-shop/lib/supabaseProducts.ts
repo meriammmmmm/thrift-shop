@@ -1,7 +1,7 @@
 // Reads product + company data from the Fly.io backend API
 // All product operations now go through the backend
 
-const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
 
 // Company ID for this storefront
 const STORE_COMPANY_ID = Number(process.env.NEXT_PUBLIC_COMPANY_ID || '2');

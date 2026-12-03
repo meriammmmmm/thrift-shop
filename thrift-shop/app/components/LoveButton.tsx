@@ -19,7 +19,7 @@ import { getVisitorKey } from '../../lib/visitor';
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
-  'https://backend-wild-skylark-9834.fly.dev/api';
+  'https://thrift-shop-api.vercel.app/api';
 
 interface LoveButtonProps {
   productId: number;
