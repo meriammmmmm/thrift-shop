@@ -40,6 +40,11 @@ import {
   readGuestCart,
   removeFromGuestCart,
 } from '../lib/guestCart';
+import {
+  addToGuestWishlist,
+  readGuestWishlist,
+  removeFromGuestWishlist,
+} from '../lib/guestWishlist';
 
 /**
  * The stars of the New Arrivals panel.
@@ -432,8 +437,10 @@ export default function Home() {
       loadUserCart();
       loadUserWishlist();
     } else {
-      // No account — the bag lives in the browser until they sign in.
+      // No account — the bag and the saved pieces live in the browser
+      // until they sign in.
       loadGuestCart();
+      loadGuestWishlist();
     }
     
     // Load products and wait for completion
@@ -463,6 +470,16 @@ export default function Home() {
     setCart(guestCartAsProducts(items));
     setCartTotal(guestCartTotal(items));
     setCartItemIds(new Set<number>(items.map((item) => item.id)));
+  };
+
+  /**
+   * The saved pieces of a visitor who has not signed up.
+   *
+   * They are kept in the browser, and they are handed over to their
+   * account the moment they sign in.
+   */
+  const loadGuestWishlist = () => {
+    setWishlist(readGuestWishlist());
   };
 
   const loadUserCart = async () => {
@@ -707,9 +724,20 @@ export default function Home() {
   };
 
   const toggleWishlist = async (productId: number) => {
+    /**
+     * A visitor without an account saves the piece in their browser.
+     *
+     * The shop does not ask them to sign up before they can say "I want
+     * this one" — the list is handed over to their account when they do.
+     */
     if (!user) {
-      showNotification('Please sign in to save items to your wishlist', 'info');
-      window.location.href = '/login';
+      if (wishlist.includes(productId)) {
+        setWishlist(removeFromGuestWishlist(productId));
+        showNotification('Removed from wishlist', 'info');
+      } else {
+        setWishlist(addToGuestWishlist(productId));
+        showNotification('Saved to your wishlist', 'success');
+      }
       return;
     }
     
@@ -1509,6 +1537,7 @@ export default function Home() {
         onClose={() => setIsWishlistOpen(false)}
         wishlist={products.filter(p => wishlist.includes(p.id))}
         onRemove={toggleWishlist}
+        isGuest={!user}
         onAddToCart={addToCart}
         onViewDetails={(product) => {
           setSelectedProduct(product);

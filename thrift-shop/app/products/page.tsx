@@ -19,6 +19,11 @@ import {
   readGuestCart,
   removeFromGuestCart,
 } from '../../lib/guestCart';
+import {
+  addToGuestWishlist,
+  readGuestWishlist,
+  removeFromGuestWishlist,
+} from '../../lib/guestWishlist';
 import { compareByShopOrder } from '../../lib/productOrder';
 import { CATEGORY_FILTERS, matchesCategoryFilter } from '../../lib/categories';
 import ScrollProgress from '../components/ScrollProgress';
@@ -418,8 +423,10 @@ export default function ProductsPage() {
       loadUserCart();
       loadUserWishlist();
     } else {
-      // No account — the bag lives in the browser until they sign in.
+      // No account — the bag and the saved pieces live in the browser
+      // until they sign in.
       loadGuestCart();
+      loadGuestWishlist();
     }
     
     // Check URL parameters for filters
@@ -455,6 +462,16 @@ export default function ProductsPage() {
     setCart(guestCartAsProducts(items));
     setCartTotal(guestCartTotal(items));
     setCartItemIds(new Set<number>(items.map((item) => item.id)));
+  };
+
+  /**
+   * The saved pieces of a visitor who has not signed up.
+   *
+   * They are kept in the browser, and they are handed over to their
+   * account the moment they sign in.
+   */
+  const loadGuestWishlist = () => {
+    setWishlist(readGuestWishlist());
   };
 
   const loadUserCart = async () => {
@@ -594,9 +611,20 @@ export default function ProductsPage() {
   };
 
   const toggleWishlist = async (productId: number) => {
+    /**
+     * A visitor without an account saves the piece in their browser.
+     *
+     * The shop does not ask them to sign up before they can say "I want
+     * this one" — the list is handed over to their account when they do.
+     */
     if (!user) {
-      showNotification('Please create an account or sign in to save items to your wishlist', 'info');
-      window.location.href = '/login';
+      if (wishlist.includes(productId)) {
+        setWishlist(removeFromGuestWishlist(productId));
+        showNotification('Removed from wishlist', 'info');
+      } else {
+        setWishlist(addToGuestWishlist(productId));
+        showNotification('Saved to your wishlist', 'success');
+      }
       return;
     }
     
@@ -1359,6 +1387,7 @@ export default function ProductsPage() {
         wishlist={products.filter(p => wishlist.includes(p.id))}
         onAddToCart={addToCart}
         onRemove={toggleWishlist}
+        isGuest={!user}
         onViewDetails={(product) => {
           setSelectedProduct(product);
           setIsProductDetailsOpen(true);

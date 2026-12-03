@@ -12,6 +12,11 @@ import { Product, User } from '../types';
 import { api } from '../../lib/api';
 import { useTheme } from '../../lib/theme';
 import { CATEGORY_FILTERS, matchesCategoryFilter } from '../../lib/categories';
+import {
+  addToGuestWishlist,
+  readGuestWishlist,
+  removeFromGuestWishlist,
+} from '../../lib/guestWishlist';
 
 export default function DailyEditPage() {
   const { theme, isLoading: themeLoading } = useTheme();
@@ -206,6 +211,10 @@ export default function DailyEditPage() {
       setUser(JSON.parse(userData));
       loadUserCart();
       loadUserWishlist();
+    } else {
+      // No account — the saved pieces live in the browser until they
+      // sign in.
+      loadGuestWishlist();
     }
     // Load products from API
     loadProducts();
@@ -245,6 +254,16 @@ export default function DailyEditPage() {
     } catch (error) {
       console.error('Failed to load wishlist:', error);
     }
+  };
+
+  /**
+   * The saved pieces of a visitor who has not signed up.
+   *
+   * They are kept in the browser, and they are handed over to their
+   * account the moment they sign in.
+   */
+  const loadGuestWishlist = () => {
+    setWishlist(readGuestWishlist());
   };
 
   // Scroll effect for header
@@ -340,9 +359,20 @@ export default function DailyEditPage() {
   };
 
   const toggleWishlist = async (productId: number) => {
+    /**
+     * A visitor without an account saves the piece in their browser.
+     *
+     * The shop does not ask them to sign up before they can say "I want
+     * this one" — the list is handed over to their account when they do.
+     */
     if (!user) {
-      showNotification('Please create an account or sign in to save items to your wishlist', 'info');
-      window.location.href = '/login';
+      if (wishlist.includes(productId)) {
+        setWishlist(removeFromGuestWishlist(productId));
+        showNotification('Removed from wishlist', 'info');
+      } else {
+        setWishlist(addToGuestWishlist(productId));
+        showNotification('Saved to your wishlist', 'success');
+      }
       return;
     }
     
@@ -860,6 +890,7 @@ export default function DailyEditPage() {
         wishlist={products.filter(p => wishlist.includes(p.id))}
         onAddToCart={addToCart}
         onRemove={toggleWishlist}
+        isGuest={!user}
         onViewDetails={(product) => {
           setSelectedProduct(product);
           setIsProductDetailsOpen(true);

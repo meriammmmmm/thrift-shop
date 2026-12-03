@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { mergeGuestCartIntoAccount } from '@/lib/guestCart';
+import { mergeGuestWishlistIntoAccount } from '@/lib/guestWishlist';
 
 const FIELD_CLS = "block w-full px-4 py-3 border border-rose-100 rounded-xl shadow-sm text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-200 bg-white/70 backdrop-blur-sm";
 const FOCUS_RING = "focus:ring-[#731528]/30";
@@ -48,6 +49,21 @@ export default function LoginPage() {
     }
   };
 
+  /**
+   * The saved pieces of a visitor who was shopping before they signed up.
+   *
+   * They are kept in the browser, and they are handed over to the account
+   * they have just made or signed in to.
+   */
+  const handOverTheWishlist = async () => {
+    try {
+      await mergeGuestWishlistIntoAccount((productId) => api.addToWishlist(productId));
+    } catch {
+      // The saved pieces stay in the browser if they cannot be handed over —
+      // the customer still has them.
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -61,6 +77,9 @@ export default function LoginPage() {
 
         // The pieces they chose before signing up come with them.
         await handOverTheBag();
+
+        // And so do the pieces they saved.
+        await handOverTheWishlist();
 
         setSuccess('Welcome back! Redirecting…');
         setTimeout(() => router.push(data.user.role === 'ADMIN' ? '/admin' : '/'), 1200);
@@ -78,6 +97,9 @@ export default function LoginPage() {
 
         // The pieces they chose before signing up come with them.
         await handOverTheBag();
+
+        // And so do the pieces they saved.
+        await handOverTheWishlist();
 
         setSuccess('Account created! Welcome 🎉');
         setTimeout(() => router.push('/'), 1200);

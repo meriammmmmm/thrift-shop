@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Product } from '../types';
 import { useTheme } from '../../lib/theme';
 import { useEffect, useRef } from 'react';
@@ -13,6 +14,11 @@ interface WishlistProps {
   onAddToCart: (product: Product) => void;
   onViewDetails: (product: Product) => void;
   currencySymbol?: string;
+  /**
+   * The visitor has no account, so the list is kept in their browser.
+   * The drawer says so, and offers them the account that keeps it.
+   */
+  isGuest?: boolean;
 }
 
 /** Modern heart glyph with rounded strokes — matches the bag icon. */
@@ -92,6 +98,7 @@ export default function Wishlist({
   onAddToCart,
   onViewDetails,
   currencySymbol = '$',
+  isGuest = false,
 }: WishlistProps) {
   const { theme } = useTheme();
   const onCloseRef = useRef(onClose);
@@ -265,6 +272,19 @@ export default function Wishlist({
           {/* Footer */}
           {savedCount > 0 && (
             <div className="border-t border-gray-100 bg-white px-4 py-4 sm:px-5">
+              {isGuest && (
+                <p className="mb-3 text-center text-[11px] leading-relaxed text-gray-400">
+                  Saved in this browser.{' '}
+                  <Link
+                    href="/login"
+                    className="font-semibold underline-offset-2 hover:underline"
+                    style={{ color: theme.primary }}
+                  >
+                    Sign in
+                  </Link>{' '}
+                  to keep this list on all your devices.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={onClose}

@@ -28,6 +28,11 @@ import { getVisitorKey } from '../lib/visitor';
 import { toBooleanFlag } from '../lib/flags';
 import { useTheme, useThemeStyles } from '../lib/theme';
 import { useCinematicScroll, useHeroCinematic } from '../lib/motion/useCinematicMotion';
+import {
+  addToGuestWishlist,
+  readGuestWishlist,
+  removeFromGuestWishlist,
+} from '../lib/guestWishlist';
 
 interface RawProduct { [key: string]: any; }
 interface InitialData {
@@ -348,6 +353,10 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
       setUser(JSON.parse(userData));
       loadUserCart();
       loadUserWishlist();
+    } else {
+      // No account — the saved pieces live in the browser until they
+      // sign in.
+      loadGuestWishlist();
     }
     
     // Load products and wait for completion
@@ -404,6 +413,16 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
         setUser(null);
       }
     }
+  };
+
+  /**
+   * The saved pieces of a visitor who has not signed up.
+   *
+   * They are kept in the browser, and they are handed over to their
+   * account the moment they sign in.
+   */
+  const loadGuestWishlist = () => {
+    setWishlist(readGuestWishlist());
   };
 
   // Scroll effect
@@ -638,9 +657,20 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
   };
 
   const toggleWishlist = async (productId: number) => {
+    /**
+     * A visitor without an account saves the piece in their browser.
+     *
+     * The shop does not ask them to sign up before they can say "I want
+     * this one" — the list is handed over to their account when they do.
+     */
     if (!user) {
-      showNotification('Please sign in to save items to your wishlist', 'info');
-      window.location.href = '/login';
+      if (wishlist.includes(productId)) {
+        setWishlist(removeFromGuestWishlist(productId));
+        showNotification('Removed from wishlist', 'info');
+      } else {
+        setWishlist(addToGuestWishlist(productId));
+        showNotification('Saved to your wishlist', 'success');
+      }
       return;
     }
     
@@ -1392,6 +1422,7 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
         onClose={() => setIsWishlistOpen(false)}
         wishlist={products.filter(p => wishlist.includes(p.id))}
         onRemove={toggleWishlist}
+        isGuest={!user}
         onAddToCart={addToCart}
         onViewDetails={(product) => {
           setSelectedProduct(product);
