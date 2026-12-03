@@ -178,8 +178,8 @@ router.get('/:id/stream', async (req, res) => {
     // How long the clip is, without touching the bytes.
     const meta = await db.get(
       db.isPostgres
-        ? 'SELECT mime, octet_length(video) AS bytes FROM product_videos WHERE id = ?'
-        : 'SELECT mime, length(video) AS bytes FROM product_videos WHERE id = ?',
+        ? 'SELECT mime, source_url, octet_length(video) AS bytes FROM product_videos WHERE id = ?'
+        : 'SELECT mime, source_url, length(video) AS bytes FROM product_videos WHERE id = ?',
       [id]
     );
     if (!meta) {
@@ -188,6 +188,17 @@ router.get('/:id/stream', async (req, res) => {
 
     const total = Number(meta.bytes || 0);
     if (!total) {
+      /**
+       * The clip is not held in this database.
+       *
+       * It was uploaded to a backend that is no longer running, and its
+       * bytes are still there. The clip is handed out from where it lives
+       * instead, so the shop shows it again as soon as that backend is
+       * back — without the clip having to be uploaded a second time.
+       */
+      if (meta.source_url) {
+        return res.redirect(302, meta.source_url);
+      }
       return res.status(404).json({ error: 'No video with this id' });
     }
 

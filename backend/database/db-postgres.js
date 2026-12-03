@@ -447,6 +447,17 @@ class PostgresDatabase {
         'ALTER TABLE product_videos ALTER COLUMN product_id DROP NOT NULL'
       );
 
+      // Where the clip itself lives, when it is not held in this database.
+      //
+      // A clip that was uploaded to a backend that is no longer running has
+      // its bytes somewhere else. The address is kept here, so the shop can
+      // still hand the clip out once that backend is back, instead of the
+      // clip being lost with it.
+      await runStep(
+        'product_videos.source_url',
+        'ALTER TABLE product_videos ADD COLUMN IF NOT EXISTS source_url TEXT'
+      );
+
       console.log('✅ PostgreSQL tables initialized');
 
       // Run migrations to add missing columns

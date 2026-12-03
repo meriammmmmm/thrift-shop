@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+supabase-backup
+_to_delete
+strapi-backend
+tryon-website-starter
+.agents
+.mavis
+*.ipynb
