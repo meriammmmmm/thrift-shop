@@ -12,6 +12,7 @@
   "dependencies": {
     "@gradio/client": "^2.3.0",
     "@sendgrid/mail": "^8.1.6",
+    "@vercel/blob": "^2.9.0",
     "axios": "^1.13.3",
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^12.11.1",

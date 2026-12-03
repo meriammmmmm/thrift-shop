@@ -1,0 +1,86 @@
+{
+  "company_id": 2,
+  "clips": [
+    {
+      "row_id": 11,
+      "title": "our outfits",
+      "slug": "our-outfits",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/our-outfits.mp4",
+      "poster": "supabase-backup/recovered_clips/our-outfits.jpg",
+      "source": "~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/Kivircik♡.mp4",
+      "source_size": 725113,
+      "source_mime": "video/mp4",
+      "note": "The clip of the corset outfit — the black lace corset with the mask. It was already H.264 in an MP4 container; it is remuxed with the index at the front so the browser can start playing it at once. The shop's own 'our outfits' clip (52.4 MB) is only in the database of the backend that is not running; this stands in its place.",
+      "display_order": 0
+    },
+    {
+      "row_id": 10,
+      "title": "our mini skirt collection",
+      "slug": "our-mini-skirt-collection",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/our-mini-skirt-collection.mp4",
+      "poster": "supabase-backup/recovered_clips/our-mini-skirt-collection.jpg",
+      "source": "~/Downloads/IMG_4766.MOV",
+      "source_size": 378484768,
+      "source_mime": "video/quicktime",
+      "note": "The phone original of the clip the merchant filmed of the mini skirts: the skirts fanned out on the bed, then one leather mini skirt held up. Encoded from the phone original (H.265/HEVC 4K in QuickTime, 361 MB) to H.264 in an MP4 container, 1080x1920, 30 fps — no browser can play the original.",
+      "display_order": 1
+    },
+    {
+      "row_id": 5,
+      "title": "our bikini collection",
+      "slug": "our-bikini-collection",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/our-bikini-collection.mp4",
+      "poster": "supabase-backup/recovered_clips/our-bikini-collection.jpg",
+      "source": "sent by the merchant (2026-12-03)",
+      "source_size": 24402069,
+      "source_mime": "video/quicktime",
+      "note": "THE SHOP'S OWN CLIP, BACK: the file the merchant sent is 24,402,069 bytes — byte for byte the size the shop's database recorded for 'our bikini collection'. The whole swimwear collection, laid out piece by piece. It was H.265 in a QuickTime file, which is why it never played in a browser; it is encoded here to H.264 in an MP4 container, 720x960, keeping its own size and every frame.",
+      "display_order": 2
+    },
+    {
+      "row_id": 2,
+      "title": "new Product",
+      "slug": "new-product",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/new-product.mp4",
+      "poster": "supabase-backup/recovered_clips/new-product.jpg",
+      "product_id": 228,
+      "source": "~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/the best style ever ‍.mp4",
+      "source_size": 730314,
+      "source_mime": "video/mp4",
+      "note": "The clip of the piece: the plaid skirt and the heeled boots. This row belongs to the piece 'Brown & White Zebra Print Calf Hair Kitten Heel Pumps' (228), as it did before. The shop's own clip for this row was only 453 KB and is in the database of the backend that is not running.",
+      "display_order": 3
+    },
+    {
+      "row_id": 12,
+      "title": "our lace collection",
+      "slug": "our-lace-collection",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/our-lace-collection.mp4",
+      "poster": "supabase-backup/recovered_clips/our-lace-collection.jpg",
+      "source": "~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/I_always_get_what_I_want_vampire_halloween_costume_corset_ootd-7567228860853472567.mp4",
+      "source_size": 2027314,
+      "source_mime": "video/mp4",
+      "note": "The red lace corset, styled. The shop had no row for this clip — it is a fifth card in the section.",
+      "display_order": 4
+    },
+    {
+      "row_id": 13,
+      "title": "our dress collection",
+      "slug": "our-dress-collection",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/our-dress-collection.mp4",
+      "poster": "supabase-backup/recovered_clips/our-dress-collection.jpg",
+      "source": "~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/snaptik_7524431093160856862_v3.mp4",
+      "source_size": 3274172,
+      "source_mime": "video/mp4",
+      "note": "The tropical-print slip dress. A sixth card in the section.",
+      "display_order": 5
+    }
+  ],
+  "hide": [],
+  "hidden_note": "Nothing is hidden: every row in the shop now holds a clip that really plays, and the backend holds the bytes. The clips the shop had before are in the database of the old Fly backend ('our outfits' 52.4 MB and 'new Product' 453 KB); the bikini collection is back with its own file, and the mini skirt collection is the merchant's own phone footage of the same clip."
+}
