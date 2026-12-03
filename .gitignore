@@ -56,3 +56,10 @@ temp/
 # rebuilt by backend/scripts/upload-images-to-blob.js, not stored in the repo
 supabase-backup/product_images/*.uploaded
 supabase-backup/blob-image-map.json
+
+# The same for the pictures that were recovered from the browser's caches —
+# their addresses are rebuilt by backend/scripts/upload-recovered-images-to-blob.js
+supabase-backup/recovered_images/*.uploaded
+supabase-backup/recovered-image-map.json
+supabase-backup/recovered-image-slots.json
+supabase-backup/recovered-look-images.json

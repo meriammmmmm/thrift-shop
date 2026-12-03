@@ -44,7 +44,7 @@ module.exports = {
       publicPath: '/',
     }),
     new webpack.DefinePlugin({
-      'process.env.REACT_APP_API_URL': JSON.stringify(process.env.REACT_APP_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api'),
+      'process.env.REACT_APP_API_URL': JSON.stringify(process.env.REACT_APP_API_URL || 'https://thrift-shop-api.vercel.app/api'),
     }),
   ],
   devtool: 'source-map',

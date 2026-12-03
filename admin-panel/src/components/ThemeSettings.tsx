@@ -5,7 +5,7 @@ interface ThemeSettingsProps {
   authToken: string;
 }
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://thrift-shop-api.vercel.app/api';
 
 const presetThemes = [
   { id: 'mery-rose', name: '💋 Mery Rose', primary: '#8B1538', description: 'Bold Burgundy - Your Brand!' },

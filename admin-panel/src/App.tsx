@@ -20,7 +20,7 @@ import CompanySignup from './components/CompanySignup';
 import NotificationSystem from './components/NotificationSystem';
 import { useNotifications } from './hooks/useNotifications';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://thrift-shop-api.vercel.app/api';
 
 interface User {
   id: number;

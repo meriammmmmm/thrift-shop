@@ -1,0 +1,567 @@
+{
+ "success": true,
+ "looks": [
+  {
+   "id": 95,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/95/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-18T21:33:53.815Z",
+   "items": [
+    {
+     "product_id": 204,
+     "name": "Red and Black Devil Horns Headband",
+     "price": "10.00",
+     "original_price": "10.00",
+     "category": "Costume Accessories",
+     "color": "Red, Black",
+     "brand": "Generic",
+     "size": "One Size Fits Most",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/204/0"
+    },
+    {
+     "product_id": 233,
+     "name": "Black Studded & Patched Faux Leather Biker Jacket",
+     "price": "80.00",
+     "original_price": "250.00",
+     "category": "Women's Jackets & Coats",
+     "color": "Black (with silver studs and red lining)",
+     "brand": "Zara",
+     "size": "Women's Small/Medium",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/233/0"
+    },
+    {
+     "product_id": 231,
+     "name": "Black Faux Leather Halter Mini Dress",
+     "price": "50.00",
+     "original_price": "50.00",
+     "category": "Dresses",
+     "color": "Black",
+     "brand": "Fast Fashion",
+     "size": "Small",
+     "in_stock": false,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/231/0"
+    },
+    {
+     "product_id": 238,
+     "name": "Cowboy Arizona Western Boots",
+     "price": "65.00",
+     "original_price": "80.00",
+     "category": "Boots",
+     "color": "Black",
+     "brand": "Arizona Western Boots",
+     "size": "40, 41, 42",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/238/0"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/94/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-18T21:24:32.744Z",
+   "items": [
+    {
+     "product_id": 217,
+     "name": "Ornate Rhinestone & Chartreuse Stone Cross Necklace",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Jewelry",
+     "color": "Silver, Clear, Chartreuse",
+     "brand": "Generic",
+     "size": "One Size",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/217/0"
+    },
+    {
+     "product_id": 221,
+     "name": "Nude Floral Mesh Corset Top",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Tops",
+     "color": "Nude, Black",
+     "brand": "Fashion Nova",
+     "size": "XS, S, M",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/221/0"
+    },
+    {
+     "product_id": 277,
+     "name": "Dark Green Flocked Floral Maxi Skirt",
+     "price": "30.00",
+     "original_price": "65.00",
+     "category": "Maxi Skirts",
+     "color": "Dark Green with Black Floral",
+     "brand": "Contemporary Casual",
+     "size": "Small/Medium",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/277/0"
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/93/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-18T21:23:51.944Z",
+   "items": [
+    {
+     "product_id": 204,
+     "name": "Red and Black Devil Horns Headband",
+     "price": "10.00",
+     "original_price": "10.00",
+     "category": "Costume Accessories",
+     "color": "Red, Black",
+     "brand": "Generic",
+     "size": "One Size Fits Most",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/204/0"
+    },
+    {
+     "product_id": 217,
+     "name": "Ornate Rhinestone & Chartreuse Stone Cross Necklace",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Jewelry",
+     "color": "Silver, Clear, Chartreuse",
+     "brand": "Generic",
+     "size": "One Size",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/217/0"
+    },
+    {
+     "product_id": 264,
+     "name": "Navy Blue Patent Accent Costume Dress",
+     "price": "45.00",
+     "original_price": "45.00",
+     "category": "Dresses",
+     "color": "Navy Blue",
+     "brand": "Generic",
+     "size": "XS, S",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/264/0"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/92/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-18T21:23:20.576Z",
+   "items": [
+    {
+     "product_id": 229,
+     "name": "Ornate Silver-Toned Pink Rhinestone Tiara",
+     "price": "40.00",
+     "original_price": "75.00",
+     "category": "Tiaras & Crowns",
+     "color": "Silver, Pink",
+     "brand": "Generic",
+     "size": "One Size Fits Most",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/229/0"
+    },
+    {
+     "product_id": 272,
+     "name": "Peach Floral Asymmetrical Ruffle Mini Dress",
+     "price": "65.00",
+     "original_price": "110.00",
+     "category": "Dresses",
+     "color": "Peach with Pink Floral Print",
+     "brand": "Contemporary Boutique",
+     "size": "S, M",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/272/0"
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/91/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-18T21:21:41.815Z",
+   "items": [
+    {
+     "product_id": 234,
+     "name": "Cream Distressed Ruched Halter Crop Top",
+     "price": "35.00",
+     "original_price": "65.00",
+     "category": "Crop Tops",
+     "color": "White",
+     "brand": "Fast Fashion Brand",
+     "size": "Small (US 2/EU 34)",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/234/0"
+    },
+    {
+     "product_id": 267,
+     "name": "Acid Wash American Flag Distressed Denim Shorts",
+     "price": "35.00",
+     "original_price": "35.00",
+     "category": "Denim Shorts",
+     "color": "Blue, Red, White",
+     "brand": "Vera & Lucy",
+     "size": "36",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/267/0"
+    },
+    {
+     "product_id": 238,
+     "name": "Cowboy Arizona Western Boots",
+     "price": "65.00",
+     "original_price": "80.00",
+     "category": "Boots",
+     "color": "Black",
+     "brand": "Arizona Western Boots",
+     "size": "40, 41, 42",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/238/0"
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/90/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-18T21:18:26.149Z",
+   "items": [
+    {
+     "product_id": 235,
+     "name": "Distressed Denim Halter Mini Dress with Gingham Trim",
+     "price": "35.00",
+     "original_price": "65.00",
+     "category": "Dresses",
+     "color": "Blue (Faded Denim) with Black/White Gingham",
+     "brand": "Casual / Fast Fashion",
+     "size": "Small",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/235/0"
+    },
+    {
+     "product_id": 237,
+     "name": "Lola Ramona Ballet Flats with Cream Bows",
+     "price": "45.00",
+     "original_price": "45.00",
+     "category": "Heels",
+     "color": "Black, Cream, White",
+     "brand": "Lola Ramona",
+     "size": "37, 38",
+     "in_stock": true,
+     "image": "https://backend-wild-skylark-9834.fly.dev/api/products/image/237/0"
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/54/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-10T10:49:35.565Z",
+   "items": [
+    {
+     "product_id": 5,
+     "name": "Red and Black Lace Corset Top",
+     "price": "37.00",
+     "original_price": "37.00",
+     "category": "Corset Top",
+     "color": "Red and Black",
+     "brand": "Fashion Retailer",
+     "size": "S, M",
+     "in_stock": false,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/47_red-and-black-lace-corset-top_1.jpg"
+    },
+    {
+     "product_id": 54,
+     "name": "Miss Sixty Black Faux Leather Mini Skirt",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Skirts",
+     "color": "Black",
+     "brand": "Miss Sixty",
+     "size": "Small (S)",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/31_miss-sixty-black-faux-leather-mini-skirt_1.jpg"
+    },
+    {
+     "product_id": 14,
+     "name": "Black Patent Leather Knee-High Boots",
+     "price": "65.00",
+     "original_price": "65.00",
+     "category": "Boots",
+     "color": "Black",
+     "brand": "Generic Fashion Brand",
+     "size": "Women's US 7 / UK 5",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/56_black-patent-leather-knee-high-boots_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/53/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-10T10:47:49.702Z",
+   "items": [
+    {
+     "product_id": 74,
+     "name": "Orange Mesh Corset Bustier Top",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Bustiers & Corsets",
+     "color": "Orange-Red",
+     "brand": "Garage",
+     "size": "M, S",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/45_orange-mesh-corset-bustier-top_1.jpg"
+    },
+    {
+     "product_id": 59,
+     "name": "Off-White Faux Leather Biker Mini Skirt",
+     "price": "35.00",
+     "original_price": "35.00",
+     "category": "Skirts",
+     "color": "Off-White",
+     "brand": "Bershka",
+     "size": "Small/Medium",
+     "in_stock": false,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/25_off-white-faux-leather-biker-mini-skirt_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/52/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-02T18:07:48.632Z",
+   "items": [
+    {
+     "product_id": 76,
+     "name": "Off-White Draped Mesh Corset Top",
+     "price": "30.00",
+     "original_price": "30.00",
+     "category": "Corset Tops",
+     "color": "Off-White",
+     "brand": "SHEINBAE",
+     "size": "Small/Medium",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/7_off-white-draped-mesh-corset-top_1.jpg"
+    },
+    {
+     "product_id": 11,
+     "name": "Black Faux Leather Biker Shorts",
+     "price": "35.00",
+     "original_price": "75.00",
+     "category": "Women's Shorts",
+     "color": "Black",
+     "brand": "Contemporary",
+     "size": "Small",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/53_black-faux-leather-biker-shorts_1.jpg"
+    },
+    {
+     "product_id": 14,
+     "name": "Black Patent Leather Knee-High Boots",
+     "price": "65.00",
+     "original_price": "65.00",
+     "category": "Boots",
+     "color": "Black",
+     "brand": "Generic Fashion Brand",
+     "size": "Women's US 7 / UK 5",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/56_black-patent-leather-knee-high-boots_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/51/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-02T17:40:05.487Z",
+   "items": [
+    {
+     "product_id": 72,
+     "name": "Cream Structured Corset Top",
+     "price": "27.00",
+     "original_price": "27.00",
+     "category": "Tops",
+     "color": "Cream",
+     "brand": "H&M",
+     "size": "Small/Medium",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/26_cream-structured-corset-top_1.jpg"
+    },
+    {
+     "product_id": 60,
+     "name": "Dusty Blue Faux Suede Cross Detail Mini Skirt",
+     "price": "45.00",
+     "original_price": "45.00",
+     "category": "Skirts",
+     "color": "Dusty Blue",
+     "brand": "EGO",
+     "size": "UK 10 / US 6 / EU 38",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/21_dusty-blue-faux-suede-cross-detail-mini-skirt_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/50/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-02T17:37:53.609Z",
+   "items": [
+    {
+     "product_id": 73,
+     "name": "Fuchsia Faux Leather Bustier Crop Top",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Bustiers & Corsets",
+     "color": "Fuchsia",
+     "brand": "PrettyLittleThing",
+     "size": "XS, / US 2 / EU 34",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/30_fuchsia-faux-leather-bustier-crop-top_1.jpg"
+    },
+    {
+     "product_id": 71,
+     "name": "Black Faux Leather Multi-Buckle Studded Mini Skirt",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Mini Skirts",
+     "color": "Black",
+     "brand": "ROMWE",
+     "size": "S/M",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/10_black-faux-leather-multi-buckle-studded-mini-skirt_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/49/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-02T17:36:49.591Z",
+   "items": [
+    {
+     "product_id": 72,
+     "name": "Cream Structured Corset Top",
+     "price": "27.00",
+     "original_price": "27.00",
+     "category": "Tops",
+     "color": "Cream",
+     "brand": "H&M",
+     "size": "Small/Medium",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/26_cream-structured-corset-top_1.jpg"
+    },
+    {
+     "product_id": 56,
+     "name": "Black Pink Plaid Pleated Mini Skirt with Lace Trim",
+     "price": "25.00",
+     "original_price": "25.00",
+     "category": "Skirts",
+     "color": "Black",
+     "brand": "shein",
+     "size": "Small,",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/28_black-pink-plaid-pleated-mini-skirt-with-lace-trim_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/48/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-02T15:46:12.861Z",
+   "items": [
+    {
+     "product_id": 48,
+     "name": "Black Crinkled Cowl Neck Slip Dress",
+     "price": "30.00",
+     "original_price": "30.00",
+     "category": "Dresses",
+     "color": "Black",
+     "brand": "bershka",
+     "size": "Small/Medium",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/35_black-crinkled-cowl-neck-slip-dress_1.jpg"
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "name": "",
+   "occasion": "party",
+   "tagline": null,
+   "worn_image": "https://backend-wild-skylark-9834.fly.dev/api/looks/47/worn-image",
+   "display_order": 0,
+   "created_at": "2026-11-02T15:29:20.436Z",
+   "items": [
+    {
+     "product_id": 79,
+     "name": "Black Patent Faux Leather Lace-Up Bustier Top",
+     "price": "25.00",
+     "original_price": "25.00",
+     "category": "Tops / Bustiers & Corsets",
+     "color": "Black",
+     "brand": "Contemporary",
+     "size": "S/M",
+     "in_stock": false,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/3_black-patent-faux-leather-lace-up-bustier-top_1.jpg"
+    },
+    {
+     "product_id": 71,
+     "name": "Black Faux Leather Multi-Buckle Studded Mini Skirt",
+     "price": "40.00",
+     "original_price": "40.00",
+     "category": "Mini Skirts",
+     "color": "Black",
+     "brand": "ROMWE",
+     "size": "S/M",
+     "in_stock": true,
+     "image": "https://raw.githubusercontent.com/meriammmmmm/thrift-shop/master/supabase-backup/product_images/10_black-faux-leather-multi-buckle-studded-mini-skirt_1.jpg"
+    }
+   ]
+  }
+ ]
+}

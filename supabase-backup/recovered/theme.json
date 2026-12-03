@@ -1,0 +1,16 @@
+{
+ "theme": {
+  "primary": "#8B1538",
+  "primaryHover": "#770124",
+  "primaryLight": "#b33d60",
+  "secondary": "#64748b",
+  "accent": "#f59e0b",
+  "background": "#ffffff",
+  "text": "#1f2937",
+  "textLight": "#6b7280",
+  "success": "#10b981",
+  "error": "#ef4444",
+  "warning": "#f59e0b",
+  "info": "#3b82f6"
+ }
+}

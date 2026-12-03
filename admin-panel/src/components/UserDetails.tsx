@@ -46,7 +46,7 @@ interface OrderItem {
   size?: string;
 }
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://backend-wild-skylark-9834.fly.dev/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://thrift-shop-api.vercel.app/api';
 
 const UserDetails: React.FC<UserDetailsProps> = ({ userId, authToken, onBack }) => {
   const [user, setUser] = useState<UserDetails | null>(null);

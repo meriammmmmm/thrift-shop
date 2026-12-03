@@ -57,6 +57,16 @@ const nextConfig: NextConfig = {
         hostname: '**.vercel.app',
       },
       {
+        // The shop's photos live in a Blob store; the image optimizer has to
+        // be allowed to fetch them, or every product card comes back blank.
+        protocol: 'https',
+        hostname: '**.blob.vercel-storage.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'blob.vercel-storage.com',
+      },
+      {
         protocol: 'http',
         hostname: 'localhost',
       },
