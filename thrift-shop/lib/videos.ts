@@ -6,6 +6,8 @@
  * seek it. The storefront only ever holds the links.
  */
 
+import { BACKUP_API_URL } from './backupApi';
+
 export interface VideoProduct {
   id: number;
   name: string;
@@ -38,23 +40,36 @@ export async function fetchVideos(
   companyId: number | string,
 ): Promise<ShopVideo[]> {
   try {
-    const response = await fetch(`${apiUrl}/videos?companyId=${companyId}`, {
-      headers: { 'Content-Type': 'application/json' },
-      cache: 'default',
-    });
-
-    if (!response.ok) {
-      throw new Error(`Backend request failed: ${response.status}`);
-    }
-
-    const data = await response.json();
-    const videos: ShopVideo[] = data.videos || [];
-
-    // A clip that is hidden in the panel does not show in the shop either.
-    return videos.filter((video) => video.is_active);
+    return await fetchVideosFrom(apiUrl, companyId);
   } catch {
-    return [];
+    // The first backend was unreachable — the second one holds a copy of the
+    // same clips and can answer while the shop is down.
+    try {
+      return await fetchVideosFrom(BACKUP_API_URL, companyId);
+    } catch {
+      return [];
+    }
   }
+}
+
+async function fetchVideosFrom(
+  apiUrl: string,
+  companyId: number | string,
+): Promise<ShopVideo[]> {
+  const response = await fetch(`${apiUrl}/videos?companyId=${companyId}`, {
+    headers: { 'Content-Type': 'application/json' },
+    cache: 'default',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Backend request failed: ${response.status}`);
+  }
+
+  const data = await response.json();
+  const videos: ShopVideo[] = data.videos || [];
+
+  // A clip that is hidden in the panel does not show in the shop either.
+  return videos.filter((video) => video.is_active);
 }
 
 /** The clip of a given piece, when it has one. */

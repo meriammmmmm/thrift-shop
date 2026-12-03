@@ -1,7 +1,11 @@
 // Reads product + company data from the Fly.io backend API
 // All product operations now go through the backend
 
+import { BACKUP_API_URL } from './backupApi';
+
 const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
+
+// The second backend: a copy of the same shop, used when the first one is down.
 
 // Company ID for this storefront
 const STORE_COMPANY_ID = Number(process.env.NEXT_PUBLIC_COMPANY_ID || '2');
@@ -47,17 +51,32 @@ function mapProduct(row: Record<string, unknown>) {
 }
 
 async function backendGet(path: string) {
-  const res = await fetch(`${BACKEND_API_URL}/${path}`, {
+  try {
+    return await backendGetFrom(BACKEND_API_URL, path);
+  } catch (error) {
+    // The first backend was unreachable — the second one holds a copy of the
+    // same catalogue and can answer while the shop is down. A request that
+    // reached the shop and was refused stays refused.
+    const status = (error as { status?: number })?.status;
+    if (typeof status === 'number') throw error;
+    return await backendGetFrom(BACKUP_API_URL, path);
+  }
+}
+
+async function backendGetFrom(baseUrl: string, path: string) {
+  const res = await fetch(`${baseUrl}/${path}`, {
     headers: {
       'Content-Type': 'application/json',
     },
     cache: 'default',
   });
-  
+
   if (!res.ok) {
-    throw new Error(`Backend request failed: ${res.status}`);
+    const error = new Error(`Backend request failed: ${res.status}`) as Error & { status?: number };
+    error.status = res.status;
+    throw error;
   }
-  
+
   return await res.json();
 }
 

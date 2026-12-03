@@ -5,6 +5,7 @@ import {
   getProductFromSupabase,
 } from './supabaseProducts';
 import { getVisitorKey } from './visitor';
+import { BACKUP_API_URL, canFailOver, isReadOnly } from './backupApi';
 
 // The Railway app this used to point at has been deleted (every route now
 // answers "Application not found"), and the Fly.io account that answered next
@@ -44,7 +45,22 @@ class ApiClient {
   }
 
   private async request(endpoint: string, options: RequestInit = {}) {
-    const url = `${this.baseURL}${endpoint}`;
+    try {
+      return await this.fetchFrom(this.baseURL, endpoint, options);
+    } catch (error) {
+      // The second backend answers reads that never reached the shop.
+      // Writes are not retried: its database is a copy, and anything written
+      // there would never reach the live one.
+      if (!isReadOnly(options.method) || !canFailOver(error)) throw error;
+      if (!BACKUP_API_URL || BACKUP_API_URL === this.baseURL) throw error;
+
+      console.warn('Primary backend unreachable, using the second backend for', endpoint);
+      return await this.fetchFrom(BACKUP_API_URL, endpoint, options);
+    }
+  }
+
+  private async fetchFrom(baseURL: string, endpoint: string, options: RequestInit = {}) {
+    const url = `${baseURL}${endpoint}`;
     
     // Get token from localStorage
     const token = typeof window !== 'undefined' ? localStorage.getItem('auth-token') : null;
@@ -102,6 +118,8 @@ class ApiClient {
         console.error('Request timeout:', url);
         const timeoutError = new Error('Request timeout - server not responding');
         (timeoutError as any).status = 408;
+        // The server never answered, so the second backend may answer instead.
+        (timeoutError as any).unreachable = true;
         throw timeoutError;
       }
       

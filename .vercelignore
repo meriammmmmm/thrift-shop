@@ -8,3 +8,5 @@ tryon-website-starter
 .agents
 .mavis
 *.ipynb
+.env
+.env.*
