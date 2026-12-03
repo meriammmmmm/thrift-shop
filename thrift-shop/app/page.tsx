@@ -180,17 +180,27 @@ export default function Home() {
 
   // Load custom categories
   const loadCustomCategories = async () => {
+    const companyId = process.env.NEXT_PUBLIC_COMPANY_ID || '1';
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
+
     try {
-      const companyId = process.env.NEXT_PUBLIC_COMPANY_ID || '1';
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-backend-production-dbea.up.railway.app/api';
       const response = await fetch(`${apiUrl}/categories/public/${companyId}`);
-      
       if (response.ok) {
         const data = await response.json();
         setCustomCategories(data.categories || []);
       }
     } catch (error) {
-      console.error('Failed to load custom categories:', error);
+      // The first backend was unreachable — the second one holds a copy of
+      // the same categories, so the brand rail can still be built.
+      try {
+        const response = await fetch(`${BACKUP_API_URL}/categories/public/${companyId}`);
+        if (response.ok) {
+          const data = await response.json();
+          setCustomCategories(data.categories || []);
+        }
+      } catch (backupError) {
+        console.error('Failed to load custom categories:', error, backupError);
+      }
     }
   };
 
@@ -294,12 +304,10 @@ export default function Home() {
       }
 
       // Looks live in the admin panel — fetch them alongside the products.
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || '';
-      if (apiUrl) {
-        fetchLooks(apiUrl, companyId).then(setLooks).catch(() => setLooks([]));
-        // The clips of the shop live in the admin panel too.
-        fetchVideos(apiUrl, companyId).then(setVideos).catch(() => setVideos([]));
-      }
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
+      fetchLooks(apiUrl, companyId).then(setLooks).catch(() => setLooks([]));
+      // The clips of the shop live in the admin panel too.
+      fetchVideos(apiUrl, companyId).then(setVideos).catch(() => setVideos([]));
 
       // Load testimonials in background without blocking
       loadTestimonials(companyId.toString()).catch(err => {

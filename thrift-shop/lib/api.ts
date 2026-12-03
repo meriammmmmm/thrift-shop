@@ -51,11 +51,37 @@ class ApiClient {
       // The second backend answers reads that never reached the shop.
       // Writes are not retried: its database is a copy, and anything written
       // there would never reach the live one.
-      if (!isReadOnly(options.method) || !canFailOver(error)) throw error;
-      if (!BACKUP_API_URL || BACKUP_API_URL === this.baseURL) throw error;
+      const canTryBackup =
+        isReadOnly(options.method) &&
+        canFailOver(error) &&
+        !!BACKUP_API_URL &&
+        BACKUP_API_URL !== this.baseURL;
+
+      if (!canTryBackup) {
+        this.logFailure(error);
+        throw error;
+      }
 
       console.warn('Primary backend unreachable, using the second backend for', endpoint);
-      return await this.fetchFrom(BACKUP_API_URL, endpoint, options);
+      try {
+        return await this.fetchFrom(BACKUP_API_URL, endpoint, options);
+      } catch (backupError) {
+        // Both are down — this is the failure worth reporting.
+        this.logFailure(backupError);
+        throw backupError;
+      }
+    }
+  }
+
+  /**
+   * A request that failed for good is worth an error in the console.
+   *
+   * A 404 is not: the API says "there is nothing here", and the shop asks for
+   * things that do not exist on purpose.
+   */
+  private logFailure(error: unknown) {
+    if ((error as { status?: number })?.status !== 404) {
+      console.error('API request failed:', error);
     }
   }
 
@@ -112,21 +138,16 @@ class ApiClient {
       return await response.json();
     } catch (error) {
       clearTimeout(timeoutId);
-      
+
       // Handle timeout errors
       if (error instanceof Error && error.name === 'AbortError') {
-        console.error('Request timeout:', url);
         const timeoutError = new Error('Request timeout - server not responding');
         (timeoutError as any).status = 408;
         // The server never answered, so the second backend may answer instead.
         (timeoutError as any).unreachable = true;
         throw timeoutError;
       }
-      
-      // Don't log 404 errors as they're often expected (e.g., user info not found)
-      if ((error as any)?.status !== 404) {
-        console.error('API request failed:', error);
-      }
+
       throw error;
     }
   }

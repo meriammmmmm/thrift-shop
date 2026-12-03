@@ -20,7 +20,7 @@ export default function ForgotPassword() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-backend-production.up.railway.app/api';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
 
   const handleSendCode = async (e: React.FormEvent) => {
     e.preventDefault();

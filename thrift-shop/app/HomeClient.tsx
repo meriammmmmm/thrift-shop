@@ -168,7 +168,7 @@ export default function HomeClient({ initialData }: { initialData: InitialData }
   const loadCustomCategories = async () => {
     try {
       const companyId = process.env.NEXT_PUBLIC_COMPANY_ID || '1';
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-backend-production-dbea.up.railway.app/api';
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://thrift-shop-api.vercel.app/api';
       const response = await fetch(`${apiUrl}/categories/public/${companyId}`);
       
       if (response.ok) {
