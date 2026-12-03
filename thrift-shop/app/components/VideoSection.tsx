@@ -136,6 +136,15 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
    * real behind it.
    */
   const [started, setStarted] = useState<Record<number, boolean>>({});
+  /**
+   * The clips that could not be loaded.
+   *
+   * A clip whose bytes are not where the shop expects them fails to load.
+   * The still keeps holding the place, but the controls are taken away: a
+   * play button that plays nothing is a broken button, and a visitor who
+   * presses it should not be left wondering.
+   */
+  const [failed, setFailed] = useState<Record<number, boolean>>({});
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -437,6 +446,10 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
                       // A clip the phone cannot play leaves the still showing.
                       event.currentTarget.style.display = 'none';
                       setPlaying(false);
+                      // The clip cannot be played, so it is not offered.
+                      setFailed((current) =>
+                        current[video.id] ? current : { ...current, [video.id]: true }
+                      );
                     }}
                   />
 
@@ -447,9 +460,10 @@ const VideoSection: React.FC<VideoSectionProps> = ({ videos, primary }) => {
                     </p>
                   </div>
 
-                  {/* The controls of the clip */}
+                  {/* The controls of the clip — only while the clip can play */}
                   <div
                     className="absolute top-3 right-3 flex items-center gap-2"
+                    style={failed[video.id] ? { display: 'none' } : undefined}
                     onClick={(event) => event.stopPropagation()}
                   >
                     {/* The sound */}
