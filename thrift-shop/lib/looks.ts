@@ -15,11 +15,15 @@ export interface LookDefinition {
   /**
    * Photo of the complete outfit being worn by a model.
    *
-   * Drop the file in `public/images/looks/` and point at it here, e.g.
-   *   wornImage: '/images/looks/after-dark-black-worn.jpg'
+   * This is what the shop's own photographs live in now: the merchant's
+   * pictures were lost with their old host, were recovered from a browser
+   * cache on this machine, and were put in the Blob store
+   * (`supabase-backup/recovered/look-photos/`). The API hands them out as
+   * ordinary URLs.
    *
-   * Until this is set, the UI composes a flat-lay collage from the individual
-   * piece photos instead — so a look is never shown as a broken box.
+   * A look without this photograph does not go on the runway: the section is
+   * "wear the whole look", so a look that cannot be shown being worn is left
+   * out rather than shown as a pile of garments.
    */
   wornImage?: string;
 
