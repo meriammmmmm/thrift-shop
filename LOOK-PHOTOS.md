@@ -55,14 +55,21 @@ and no copy survives on this machine. Everything was checked:
 The merchant still has them, in her phone's photo library. The outfit to look
 for:
 
-| Look | Outfit |
-| --- | --- |
-| 90 | Distressed denim halter mini dress with gingham trim + cream ballet flats |
-| 91 | Cream ruched halter crop top + American flag denim shorts + cowboy boots |
-| 92 | Peach floral asymmetrical ruffle mini dress + rhinestone tiara |
-| 93 | Navy blue patent costume dress + rhinestone cross necklace + devil horns |
-| 94 | Nude floral mesh corset top + dark green flocked maxi skirt + cross necklace |
-| 95 | Black faux leather halter mini dress + studded biker jacket + cowboy boots + devil horns |
+| Look | Name in the panel | Outfit |
+| --- | --- | --- |
+| 90 | Denim halter dress & ballet flats | Distressed denim halter mini dress with gingham trim + cream ballet flats |
+| 91 | Ruched crop top & flag shorts | Cream ruched halter crop top + American flag denim shorts + cowboy boots |
+| 92 | Peach floral ruffle dress & tiara | Peach floral asymmetrical ruffle mini dress + rhinestone tiara |
+| 93 | Navy patent dress, horns & cross | Navy blue patent costume dress + rhinestone cross necklace + devil horns |
+| 94 | Floral mesh corset & green maxi skirt | Nude floral mesh corset top + dark green flocked maxi skirt + cross necklace |
+| 95 | Black leather dress, jacket & boots | Black faux leather halter mini dress + studded biker jacket + cowboy boots + devil horns |
+
+Every look has a name (the eight recovered ones are named after their pieces
+too), so the rows in the panel can be told apart. To set them again:
+
+```bash
+node --env-file=thrift-shop/.env.local backend/scripts/name-looks.js
+```
 
 ## If they cannot be found
 
