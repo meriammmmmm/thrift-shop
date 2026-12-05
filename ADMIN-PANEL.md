@@ -29,7 +29,7 @@ copy `thrift_shop_backup`), so signing in works whichever backend answers.
 This is what the runway needs: a photograph of the **model wearing the whole
 outfit**.
 
-1. Open the panel → **Looks**.
+1. Open the panel → **Shop the Look** (the side menu entry).
 2. Choose the look.
 3. **Upload photo** — an iPhone photo (HEIC) is fine; the panel sends it to
    the API, which converts it to an ordinary image.
@@ -49,6 +49,19 @@ node --env-file=thrift-shop/.env.local backend/scripts/publish-look-worn-images.
 
 That publishes the file to the Blob store and points `looks.worn_image` at it
 in both databases.
+
+## The side menu
+
+The menu has thirteen entries. On a short window the last three — **Shop the
+Look**, **Videos** and **Theme Settings** — used to fall off the bottom of the
+panel with no way to reach them, because the menu itself could not scroll. The
+menu is now a scroll box (`min-h-0 overflow-y-auto`), so every entry can be
+reached at any window height. On a phone, open it with the ☰ button at the top
+left.
+
+If an entry ever looks missing again, look at the page before rebuilding
+anything: an entry that is in the page but cannot be seen is a layout problem,
+not a missing screen.
 
 ## Notes
 

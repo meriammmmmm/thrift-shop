@@ -359,6 +359,28 @@
             padding-top: 4rem; /* Reduced padding for smaller header */
         }
 
+        /* The side menu has to scroll on a short window, otherwise the
+           entries at the bottom (Shop the Look, Videos, Theme) are cut off
+           with no way to reach them. */
+        .sidebar-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #d1d5db transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 9999px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
         /* Loading animations */
         .loading-spinner {
             width: 40px;

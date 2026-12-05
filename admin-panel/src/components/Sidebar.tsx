@@ -142,7 +142,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, onSectionChange, isOpe
 
       {/* Sidebar */}
       <aside className={`
-        fixed top-0 left-0 z-50 w-72 h-screen bg-white shadow-lg transform transition-transform duration-300 ease-in-out border-r border-gray-200 flex flex-col
+        fixed top-0 left-0 z-50 w-72 h-screen bg-white shadow-lg transform transition-transform duration-300 ease-in-out border-r border-gray-200 flex flex-col overflow-hidden
         custom-desktop-static custom-desktop-translate
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
@@ -171,8 +171,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, onSectionChange, isOpe
         {/* Desktop spacing from header */}
         <div className="custom-desktop-only h-4"></div>
 
-        <nav className="px-4 py-2 flex-1">
-          <div className="space-y-1">
+        <nav className="px-4 py-2 flex-1 min-h-0 overflow-y-auto sidebar-scroll">
+          <div className="space-y-1 pb-4">
             {menuItems.map((item) => (
               <Link
                 key={item.id}
