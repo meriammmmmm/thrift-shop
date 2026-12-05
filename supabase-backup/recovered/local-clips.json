@@ -4,15 +4,28 @@
     {
       "row_id": 11,
       "title": "our outfits",
-      "slug": "our-outfits",
+      "slug": "our-outfits-reel",
       "storage": "database",
-      "file": "supabase-backup/recovered_clips/our-outfits.mp4",
-      "poster": "supabase-backup/recovered_clips/our-outfits.jpg",
-      "source": "~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/Kivircik♡.mp4",
-      "source_size": 725113,
+      "file": "supabase-backup/recovered_clips/our-outfits-reel.mp4",
+      "poster": "supabase-backup/recovered_clips/our-outfits-reel.jpg",
+      "source": "sent by the merchant (2026-12-05)",
+      "source_size": 3732062,
       "source_mime": "video/mp4",
-      "note": "The clip of the corset outfit — the black lace corset with the mask. It was already H.264 in an MP4 container; it is remuxed with the index at the front so the browser can start playing it at once. The shop's own 'our outfits' clip (52.4 MB) is only in the database of the backend that is not running; this stands in its place.",
+      "note": "THE MERCHANT'S OWN REEL: the model wearing one outfit after another, ending on the Mery Rose card. It was H.265 (HEVC) in an MP4 file, which no browser plays, so it is encoded to H.264 in an MP4 container, 1080x1920, 30 fps, with the index at the front. It stands in place of the single-corset clip that was itself only a stand-in for the shop's original 52.4 MB clip, which is in the database of the backend that is not running.",
       "display_order": 0
+    },
+    {
+      "row_id": 14,
+      "title": "new drop",
+      "slug": "new-drop",
+      "storage": "database",
+      "file": "supabase-backup/recovered_clips/new-drop.mp4",
+      "poster": "supabase-backup/recovered_clips/new-drop.jpg",
+      "source": "sent by the merchant (2026-12-05)",
+      "source_size": 642273,
+      "source_mime": "video/mp4",
+      "note": "The pink Mery Rose NEW DROP promo. It was H.265 (HEVC) in an MP4 file, 466x826; it is encoded to H.264 in an MP4 container so a browser can play it.",
+      "display_order": 6
     },
     {
       "row_id": 10,
@@ -81,6 +94,6 @@
       "display_order": 5
     }
   ],
-  "hide": [],
-  "hidden_note": "Nothing is hidden: every row in the shop now holds a clip that really plays, and the backend holds the bytes. The clips the shop had before are in the database of the old Fly backend ('our outfits' 52.4 MB and 'new Product' 453 KB); the bikini collection is back with its own file, and the mini skirt collection is the merchant's own phone footage of the same clip."
+  "hide": [2, 12, 13],
+  "hidden_note": "The section shows the four clips the merchant chose: 'our outfits' (her own reel), 'new drop' (the NEW DROP promo), 'our bikini collection' and 'our mini skirt collection'. Three older cards are hidden, not thrown away — their bytes are still in the database and their files are still in supabase-backup/recovered_clips/, so any of them can be brought back with one UPDATE: 'new Product' (the plaid skirt and the heeled boots, on the piece 'Brown & White Zebra Print Calf Hair Kitten Heel Pumps' 228), 'our lace collection' (the red lace corset) and 'our dress collection' (the tropical-print slip dress)."
 }
