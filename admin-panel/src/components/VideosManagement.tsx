@@ -25,8 +25,14 @@ interface VideoRow {
   poster_url: string | null;
 }
 
-/** The biggest clip the backend takes. */
-const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
+/**
+ * The biggest clip that can be sent from this panel.
+ *
+ * The hosting platform stops a request body over about 4.5 MB, so this is
+ * 4 MB: the panel has to refuse a bigger file itself, with a clear message,
+ * instead of letting the platform answer with a bare 413.
+ */
+const MAX_VIDEO_BYTES = 4 * 1024 * 1024;
 /** The biggest still the backend takes. */
 const MAX_POSTER_BYTES = 3 * 1024 * 1024;
 
@@ -130,7 +136,10 @@ const VideosManagement: React.FC<VideosManagementProps> = ({ authToken }) => {
       return;
     }
     if (videoFile.size > MAX_VIDEO_BYTES) {
-      showError('Videos', 'That video is too large (200 MB is the limit)');
+      showError(
+        'Videos',
+        'That video is too large (4 MB is the limit here). Send the file to the shop and it will be added.',
+      );
       return;
     }
     if (posterFile && posterFile.size > MAX_POSTER_BYTES) {
@@ -141,8 +150,10 @@ const VideosManagement: React.FC<VideosManagementProps> = ({ authToken }) => {
     try {
       setUploading(true);
 
-      // The file goes up as itself — no base64 — so a big clip costs only its
-      // own weight on the wire and the backend can take it.
+      // The file goes up as itself — no base64 — so a clip costs only its own
+      // weight on the wire. The hosting platform stops a request body over
+      // about 4.5 MB, which is why MAX_VIDEO_BYTES is 4 MB: a bigger clip has
+      // to be put into the shop by hand, not through this panel.
       const response = await fetch(`${API_BASE_URL}/videos/upload`, {
         method: 'POST',
         headers: {
@@ -152,6 +163,12 @@ const VideosManagement: React.FC<VideosManagementProps> = ({ authToken }) => {
         },
         body: videoFile,
       });
+
+      if (response.status === 413) {
+        throw new Error(
+          'That video is too large to send from here. Send the file to the shop and it will be added.',
+        );
+      }
 
       const data = await response.json().catch(() => null);
       if (!response.ok) {
@@ -285,8 +302,9 @@ const VideosManagement: React.FC<VideosManagementProps> = ({ authToken }) => {
           Upload a video
         </h3>
         <p className="text-sm text-gray-500 mb-5">
-          MP4, WebM, MOV or OGG, up to 200 MB. A poster image is optional — it is
-          the still shown before the clip is played.
+          MP4, WebM, MOV or OGG, up to 4 MB. A poster image is optional — it is
+          the still shown before the clip is played. A bigger clip can be sent to
+          the shop and it will be added for you.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
