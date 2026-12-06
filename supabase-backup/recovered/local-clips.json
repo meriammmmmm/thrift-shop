@@ -30,14 +30,14 @@
     {
       "row_id": 10,
       "title": "our mini skirt collection",
-      "slug": "our-mini-skirt-collection",
+      "slug": "our-mini-skirt-collection-4k",
       "storage": "database",
-      "file": "supabase-backup/recovered_clips/our-mini-skirt-collection.mp4",
-      "poster": "supabase-backup/recovered_clips/our-mini-skirt-collection.jpg",
-      "source": "~/Downloads/IMG_4766.MOV",
-      "source_size": 378484768,
-      "source_mime": "video/quicktime",
-      "note": "The phone original of the clip the merchant filmed of the mini skirts: the skirts fanned out on the bed, then one leather mini skirt held up. Encoded from the phone original (H.265/HEVC 4K in QuickTime, 361 MB) to H.264 in an MP4 container, 1080x1920, 30 fps — no browser can play the original.",
+      "file": "supabase-backup/recovered_clips/our-mini-skirt-collection-4k.mp4",
+      "poster": "supabase-backup/recovered_clips/our-mini-skirt-collection-4k.jpg",
+      "source": "sent by the merchant (2026-12-06): ~/Downloads/v1c044g50000dc9hv97og65ge8k8ipe0.MP4",
+      "source_size": 377554128,
+      "source_mime": "video/mp4",
+      "note": "THE MERCHANT'S OWN FILE for this clip: the phone original of the clip she filmed of the mini skirts — the skirts fanned out on the bed, then one leather mini skirt held up. It is H.265 (HEVC) 4K at 59.94 fps with a rotation of -90, which no browser plays, so it is encoded to H.264 in an MP4 container, 1080x1920, 30 fps, with the index at the front. It is the same footage as IMG_4766.MOV (frame for frame) and she asked for this file to be the one in the shop; the earlier 30 fps transcode of IMG_4766.MOV is kept in this folder as our-mini-skirt-collection.mp4.",
       "display_order": 1
     },
     {

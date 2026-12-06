@@ -37,6 +37,13 @@ const CLIPS = [
     displayOrder: 0,
   },
   {
+    title: 'our mini skirt collection',
+    rowId: 10,
+    file: 'our-mini-skirt-collection-4k.mp4',
+    poster: 'our-mini-skirt-collection-4k.jpg',
+    displayOrder: 1,
+  },
+  {
     title: 'new drop',
     file: 'new-drop.mp4',
     poster: 'new-drop.jpg',
