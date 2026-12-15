@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   images: {
+    // Vercel's image optimizer now answers 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED),
+    // so every /_next/image request failed and product photos broke. The photos
+    // are already hosted on a Blob CDN, so serve them directly instead of through it.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
