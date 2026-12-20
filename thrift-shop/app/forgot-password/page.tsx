@@ -216,7 +216,7 @@ export default function ForgotPassword() {
               {/* Logo at top of card — clean, no filters */}
               <div className="flex justify-center mb-5 -mt-1">
                 <img
-                  src="/images/mery-rose-logo.png"
+                  src="/images/mery-rose-logo.webp"
                   alt="Mery Rose"
                   className="h-12 w-auto cursor-pointer hover:opacity-80 transition-opacity"
                   onClick={() => router.push('/')}

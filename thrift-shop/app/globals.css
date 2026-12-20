@@ -6376,3 +6376,97 @@ a {
     opacity: 1;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────
+   3D layer — hero depth and tilting cards
+   Written to by HeroCarousel.tsx and Tilt3D.tsx from one animation frame;
+   nothing here runs on touch screens or for reduced-motion visitors.
+   ───────────────────────────────────────────────────────────────────── */
+.hero-3d { --hx: 0; --hy: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-3d-media {
+    transform: perspective(1400px)
+      rotateY(calc(var(--hx) * 5deg))
+      rotateX(calc(var(--hy) * -4deg))
+      scale(1.07);
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .hero-3d-copy {
+    transform: translate3d(calc(var(--hx) * -22px), calc(var(--hy) * -14px), 0);
+    will-change: transform;
+  }
+
+  .hero-3d-glare {
+    background: radial-gradient(
+      640px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(255, 255, 255, 0.16),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .hero-3d[data-pointer='on'] .hero-3d-glare { opacity: 1; }
+
+  .tilt-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+    will-change: transform;
+  }
+
+  .tilt-3d:hover {
+    transition: transform 0.12s ease-out, box-shadow 0.5s ease;
+    box-shadow: 0 34px 60px -28px rgba(115, 21, 40, 0.38);
+  }
+
+  .tilt-depth-lg { transform: translateZ(56px); }
+  .tilt-depth-sm { transform: translateZ(26px); }
+}
+
+.tilt-3d-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: soft-light;
+}
+
+/* Header link — a hairline that draws itself under the word */
+.nav-underline { position: relative; }
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Keyboard users get a visible focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary, #731528);
+  outline-offset: 2px;
+}
+
+/* Phones animate half the stars — the panel looks the same, the GPU
+   does half the work. */
+@media (max-width: 640px) {
+  [data-cinematic='starfield'] > span:nth-child(n + 41) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cinematic='starfield'] > span { animation: none !important; }
+  .tilt-3d, .hero-3d-media, .hero-3d-copy { transform: none !important; }
+}

@@ -335,8 +335,10 @@ function sceneWhyRose() {
   if (cards.length) {
     timeline.fromTo(
       cards,
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 },
+      /* The pillars flip up out of the page in 3D, hinged on their top
+         edge, instead of sliding up flat. */
+      { opacity: 0, y: 40, rotateX: -55, transformPerspective: 1000, transformOrigin: '50% 0%' },
+      { opacity: 1, y: 0, rotateX: 0, duration: 0.7, stagger: 0.08, ease: EASE.expo },
       0.2,
     );
   }
@@ -950,9 +952,13 @@ export function useHeroCinematic(slideIndex: number) {
 
       const parts = copy?.querySelectorAll<HTMLElement>('[data-hero-part]');
       if (parts?.length) {
-        timeline.from(
+        /* An explicit end state: a `from` tween reads the element's
+           current style as its target, and a CSS transition still easing
+           that style would leave the part stuck invisible. */
+        timeline.fromTo(
           parts,
-          { y: 26, opacity: 0, duration: 0.4, stagger: 0.035, ease: EASE.expo },
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, stagger: 0.035, ease: EASE.expo },
           0.2,
         );
       }

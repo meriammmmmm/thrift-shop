@@ -424,7 +424,7 @@ export default function DailyEditPage() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <img 
-          src="/images/mery-rose-logo.png" 
+          src="/images/mery-rose-logo.webp" 
           alt="Loading..." 
           className="w-48 h-auto animate-pulse"
         />
@@ -437,7 +437,7 @@ export default function DailyEditPage() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <img 
-          src="/images/mery-rose-logo.png" 
+          src="/images/mery-rose-logo.webp" 
           alt="Loading..." 
           className="w-48 h-auto animate-pulse"
         />
@@ -494,7 +494,7 @@ export default function DailyEditPage() {
                 className="flex items-center justify-center hover:opacity-90 transition-opacity duration-300 cursor-pointer flex-1"
               >
                 <img 
-                  src="/images/mery-rose-logo.png" 
+                  src="/images/mery-rose-logo.webp" 
                   alt="Mery Rose" 
                   className="w-28 sm:w-44 md:w-56 lg:w-72 h-auto object-contain"
                 />

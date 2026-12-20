@@ -319,7 +319,7 @@ export default function TryOnPage() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/mery-rose-logo.png"
+                  src="/images/mery-rose-logo.webp"
                   alt="Mery Rose"
                   className="w-28 sm:w-44 md:w-56 lg:w-72 h-auto object-contain"
                 />

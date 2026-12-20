@@ -817,7 +817,7 @@ export default function ProductsPage() {
                 className="flex items-center justify-center hover:opacity-90 transition-opacity duration-300 cursor-pointer flex-1 min-w-0"
               >
                 <img
-                  src="/images/mery-rose-logo.png"
+                  src="/images/mery-rose-logo.webp"
                   alt="Mery Rose"
                   className="w-32 sm:w-44 md:w-56 lg:w-72 h-auto max-w-full object-contain"
                 />

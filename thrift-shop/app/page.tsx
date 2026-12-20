@@ -1,13 +1,15 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+import dynamic from 'next/dynamic';
+import HeroCarousel from './components/HeroCarousel';
+import Tilt3D from './components/Tilt3D';
 import ProductCard from './components/ProductCard';
 import BrandCarousel from './components/BrandCarousel';
 import LovedPieces from './components/LovedPieces';
 import NewArrivalsDeck from './components/NewArrivalsDeck';
-import ReviewDialog from './components/ReviewDialog';
 import ReviewTrigger from './components/ReviewTrigger';
-import ReviewCarousel from './components/ReviewCarousel';
 import LoveButton from './components/LoveButton';
 import StarRating from './components/StarRating';
 import SafeImage, { normalizeImageList } from './components/SafeImage';
@@ -15,16 +17,11 @@ import { buildBrandIndex } from '../lib/brands';
 import { compareByShopOrder } from '../lib/productOrder';
 import { fetchVideos, ShopVideo } from '../lib/videos';
 import { BACKUP_API_URL } from '../lib/backupApi';
-import VideoSection from './components/VideoSection';
 import StyleBoard from './components/StyleBoard';
 import LookGallery from './components/LookGallery';
 import LookbookRunway from './components/LookbookRunway';
 import { LookDefinition, LookState, fetchLooks } from '../lib/looks';
-import Cart from './components/Cart';
-import Wishlist from './components/Wishlist';
 import Notification from './components/Notification';
-import ProductDetails from './components/ProductDetails';
-import UserOrders from './components/UserOrders';
 import ScrollProgress from './components/ScrollProgress';
 import MarqueeBand from './components/MarqueeBand';
 import { Product, User } from './types';
@@ -33,7 +30,7 @@ import { toBooleanFlag } from '../lib/flags';
 import { getVisitorKey } from '../lib/visitor';
 import { useTheme, useThemeStyles } from '../lib/theme';
 import { useReviewDeepLink } from '../lib/reviewDeepLink';
-import { useCinematicScroll, useHeroCinematic } from '../lib/motion/useCinematicMotion';
+import { useCinematicScroll } from '../lib/motion/useCinematicMotion';
 import {
   addToGuestCart,
   guestCartAsProducts,
@@ -60,6 +57,45 @@ import {
  * the browser agree, the stars stay where they were put, and the panel
  * costs nothing to re-render.
  */
+/**
+ * Everything below is either far down the page or only opens on a click
+ * (the bag, the wishlist, a product, the review form). They are split
+ * into their own chunks so the first visit downloads, parses and hydrates
+ * only what is on screen; the rest arrives right after.
+ */
+const loadProductDetails = () => import('./components/ProductDetails');
+const Cart = dynamic(() => import('./components/Cart'), { ssr: false });
+const Wishlist = dynamic(() => import('./components/Wishlist'), { ssr: false });
+const ProductDetails = dynamic(loadProductDetails, { ssr: false });
+const UserOrders = dynamic(() => import('./components/UserOrders'), { ssr: false });
+const ReviewDialog = dynamic(() => import('./components/ReviewDialog'), { ssr: false });
+const VideoSection = dynamic(() => import('./components/VideoSection'));
+const ReviewCarousel = dynamic(() => import('./components/ReviewCarousel'));
+
+/** The four pillars of the "Why Mery Rose?" section. */
+const WHY_ROSE = [
+  {
+    title: 'Hand-Selected',
+    text: 'Every item is personally chosen and inspected for quality, authenticity, and style.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Like-New Quality',
+    text: 'Premium pieces in excellent condition that look and feel brand new.',
+    icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
+  },
+  {
+    title: 'Eco-Friendly',
+    text: 'Reduce fashion waste and your carbon footprint with every purchase.',
+    icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Designer Brands',
+    text: 'Access luxury fashion at a fraction of the original price.',
+    icon: 'M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z',
+  },
+];
+
 const STAR_COUNT = 80;
 
 const STAR_ACTIONS = ['twinkle', 'float', 'pulse', 'drift'];
@@ -122,9 +158,6 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isProductDetailsOpen, setIsProductDetailsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<'all' | 'new-arrivals' | 'women' | 'designer' | 'premium'>('all');
-  const [currentStyleIndex, setCurrentStyleIndex] = useState(0);
-  const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
-  const [currentProductIndex, setCurrentProductIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [notification, setNotification] = useState<{message: string, type: 'success' | 'error' | 'info', isVisible: boolean}>({
     message: '',
@@ -544,7 +577,7 @@ export default function Home() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -553,23 +586,12 @@ export default function Home() {
   // is measured against the layout that is actually on screen.
   useCinematicScroll([products, testimonials, customCategories]);
 
-  // Hero kinetic typography — re-run on every slide change.
-  useHeroCinematic(currentHeroSlide);
-
-  // Auto-rotate hero
+  // The ProductDetails chunk is fetched while the browser is idle, so the
+  // first product a visitor taps opens without waiting for the network.
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentHeroSlide(prev => (prev + 1) % 3);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Auto-scroll styles
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentStyleIndex(prev => (prev + 1) % 6);
-    }, 3000);
-    return () => clearInterval(interval);
+    const idle: (cb: () => void) => void =
+      'requestIdleCallback' in window ? (cb) => window.requestIdleCallback(cb) : (cb) => window.setTimeout(cb, 1500);
+    idle(() => { loadProductDetails(); });
   }, []);
 
   /**
@@ -798,38 +820,13 @@ export default function Home() {
 
   const cartCount = cart.length;
 
-  const heroSlides = [
-    {
-      title: "Elegance Redefined",
-      subtitle: "MERY ROSE COLLECTION",
-      description: "Where timeless sophistication meets modern femininity. Discover pieces that celebrate your unique beauty.",
-      buttonText: "SHOP THE COLLECTION",
-      image: "/images/hero-closet.webp"
-    },
-    {
-      title: "Bloom with Confidence",
-      subtitle: "SUSTAINABLE LUXURY",
-      description: "Curated pre-loved designer pieces that make you feel extraordinary. Fashion with purpose.",
-      buttonText: "DISCOVER MORE",
-      image: "/images/hero-rack.jpg"
-    },
-    {
-      title: "Your Style Story",
-      subtitle: "HANDPICKED FOR YOU",
-      description: "Every piece tells a story of elegance, grace, and timeless beauty. What will yours be?",
-      buttonText: "EXPLORE NOW",
-            image: "/images/Hero-Large-f20c429c.webp"
-
-      //image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&h=700&fit=crop"
-    }
-  ];
 
   // Splash screen — shown for just 1ms then gone
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <img
-          src="/images/mery-rose-logo.png"
+          src="/images/mery-rose-logo.webp"
           alt="Loading..."
           className="w-48 h-auto"
         />
@@ -854,12 +851,12 @@ export default function Home() {
             <div className="flex items-center justify-between gap-1 sm:gap-3 md:gap-6 h-20 sm:h-24 md:h-28 lg:h-32">
               {/* Left - Navigation */}
               <div className="flex items-center space-x-1.5 sm:space-x-3 md:space-x-6">
-                <button 
-                  onClick={() => window.location.href = '/products'}
-                  className="text-[11px] sm:text-xs md:text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors whitespace-nowrap tracking-wide py-3.5 sm:py-0"
+                <Link
+                  href="/products"
+                  className="nav-underline text-[11px] sm:text-xs md:text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors whitespace-nowrap tracking-wide py-3.5 sm:py-0"
                 >
                   SHOP
-                </button>
+                </Link>
 
                 {/* Leave a review — opens the same dialog as the CTA in the reviews section */}
                 <button
@@ -886,16 +883,20 @@ export default function Home() {
               </div>
 
               {/* Center - Logo */}
-              <div 
-                onClick={() => window.location.href = '/'}
-                className="flex items-center justify-center hover:opacity-90 transition-opacity duration-300 cursor-pointer flex-1 min-w-0"
+              <Link
+                href="/"
+                aria-label="Mery Rose — home"
+                className="flex items-center justify-center hover:opacity-90 transition-opacity duration-300 flex-1 min-w-0"
               >
-                <img 
-                  src="/images/mery-rose-logo.png" 
-                  alt="Mery Rose" 
+                <img
+                  src="/images/mery-rose-logo.webp"
+                  alt="Mery Rose"
+                  width={600}
+                  height={241}
+                  fetchPriority="high"
                   className="w-32 sm:w-44 md:w-56 lg:w-72 h-auto max-w-full object-contain"
                 />
-              </div>
+              </Link>
 
               {/* Right - Icons */}
               <div className="flex items-center space-x-1 sm:space-x-2 md:space-x-4">
@@ -934,7 +935,7 @@ export default function Home() {
                 {/* User Menu */}
                 {user ? (
                   <div className="relative group">
-                    <button className="flex items-center p-0.5 sm:p-1 hover:bg-gray-100 rounded-lg transition-colors">
+                    <button aria-label="Account menu" aria-haspopup="menu" className="flex items-center p-0.5 sm:p-1 hover:bg-gray-100 rounded-lg transition-colors">
                       <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: theme.primary }}>
                         {profilePicture ? (
                           <img src={profilePicture} alt="Profile" className="w-full h-full object-cover rounded-full" />
@@ -946,19 +947,19 @@ export default function Home() {
                       </div>
                     </button>
                     
-                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                      <button 
-                        onClick={() => window.location.href = '/profile'}
-                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200">
+                      <Link
+                        href="/profile"
+                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none"
                       >
                         My Profile
-                      </button>
-                      <button 
-                        onClick={() => window.location.href = '/orders'}
-                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                      </Link>
+                      <Link
+                        href="/orders"
+                        className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none"
                       >
                         My Orders
-                      </button>
+                      </Link>
                       <button 
                         onClick={handleLogout}
                         className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-50"
@@ -968,13 +969,13 @@ export default function Home() {
                     </div>
                   </div>
                 ) : (
-                  <button 
-                    onClick={() => window.location.href = '/login'}
-                    className="px-2.5 sm:px-3 md:px-4 py-3.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap"
+                  <Link
+                    href="/login"
+                    className="inline-block px-2.5 sm:px-3 md:px-4 py-3.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs md:text-sm font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap"
                     style={{ backgroundColor: theme.primary }}
                   >
                     Sign In
-                  </button>
+                  </Link>
                 )}
               </div>
             </div>
@@ -984,71 +985,8 @@ export default function Home() {
 
       </header>
 
-      {/* Hero Section */}
-      <section data-cinematic="hero" className="relative bg-white overflow-hidden">
-        <div className="relative h-[250px] sm:h-[400px] md:h-[600px]">
-          {/* The media wrapper persists across slides so the scroll
-              parallax has a stable target to measure against. */}
-          <div data-cinematic="hero-media-wrap" className="absolute inset-0 overflow-hidden">
-            <img
-              key={currentHeroSlide}
-              data-cinematic="hero-media"
-              src={heroSlides[currentHeroSlide].image}
-              alt={heroSlides[currentHeroSlide].title}
-              className="w-full h-full object-cover"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
-
-          <div className="relative z-10 h-full flex items-end pb-6 sm:pb-16">
-            {/* The layer persists across slides so the scroll parallax has
-                a stable target; the copy itself is swapped every 5s. */}
-            <div data-cinematic="hero-copy-layer" className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
-              <div className="relative min-h-[132px] sm:min-h-[200px] md:min-h-[270px] lg:min-h-[290px]">
-                <div key={currentHeroSlide} data-cinematic="hero-copy" className="absolute inset-x-0 bottom-0 max-w-xl">
-                  <p
-                    data-hero-part
-                    className="text-white/80 text-[9px] sm:text-xs md:text-sm font-medium mb-1 sm:mb-3 tracking-[0.1em] sm:tracking-[0.2em] uppercase"
-                  >
-                    {heroSlides[currentHeroSlide].subtitle}
-                  </p>
-                  <h1
-                    data-cinematic="hero-title"
-                    className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-light text-white mb-2 sm:mb-5 leading-tight tracking-tight"
-                  >
-                    {heroSlides[currentHeroSlide].title}
-                  </h1>
-                  <p
-                    data-hero-part
-                    className="text-white/85 text-[10px] sm:text-sm md:text-base mb-3 sm:mb-8 leading-relaxed font-light hidden sm:block"
-                  >
-                    {heroSlides[currentHeroSlide].description}
-                  </p>
-                  <button
-                    onClick={() => window.location.href = '/products'}
-                    data-hero-part
-                    className="px-4 sm:px-10 py-3.5 sm:py-3.5 text-white font-medium text-[9px] sm:text-xs tracking-[0.1em] sm:tracking-[0.15em] uppercase border border-white/80 hover:bg-white hover:text-gray-900 transition-all duration-300"
-                  >
-                    {heroSlides[currentHeroSlide].buttonText}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Scroll cue */}
-          <div
-            data-cinematic="hero-cue"
-            aria-hidden="true"
-            className="hidden sm:flex absolute bottom-6 right-6 sm:right-10 z-20 flex-col items-center gap-2"
-          >
-            <span className="text-[9px] tracking-[0.25em] uppercase text-white/60">Scroll</span>
-            <span className="block w-px h-10 bg-white/60 origin-top animate-pulse" />
-          </div>
-        </div>
-      </section>
+      {/* Hero Section — owns its own slides and its 3D depth */}
+      <HeroCarousel />
 
       {/* Featured Brands Section — swipeable carousel */}
       {brandIndex.length > 0 && (
@@ -1103,7 +1041,9 @@ export default function Home() {
           <img
             data-cinematic="parallax-media"
             src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&h=500&fit=crop"
-            alt="New Arrivals background"
+            alt=""
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover opacity-50 will-change-transform"
           />
           <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${theme.primary}99, ${theme.primary}aa)` }}></div>
@@ -1165,13 +1105,13 @@ export default function Home() {
               Discover {newArrivals.length} fresh finds just added to our collection.
             </p>
             
-            <button 
-              onClick={() => window.location.href = '/products'}
+            <Link
+              href="/products"
               data-cinematic="arrivals-cta"
-              className="px-4 sm:px-9 py-1.5 sm:py-3 border border-white/80 text-white font-medium text-[9px] sm:text-xs tracking-[0.1em] sm:tracking-[0.15em] uppercase hover:bg-white hover:text-gray-900 transition-all duration-300"
+              className="inline-block px-4 sm:px-9 py-1.5 sm:py-3 border border-white/80 text-white font-medium text-[9px] sm:text-xs tracking-[0.1em] sm:tracking-[0.15em] uppercase hover:bg-white hover:text-gray-900 transition-all duration-300"
             >
               Shop New Arrivals
-            </button>
+            </Link>
           </div>
           </>
           )}
@@ -1235,65 +1175,32 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-4 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
-            {/* Hand-Selected Quality */}
-            <div data-cinematic="why-rose-card" className="bg-gray-50 rounded-xl sm:rounded-2xl p-2.5 sm:p-8 border border-gray-100 hover:shadow-lg transition-shadow duration-300 card-hover-enhanced">
-              <div data-cinematic="why-rose-icon" className="w-9 h-9 sm:w-14 sm:h-14 rounded-full mx-auto mb-2 sm:mb-5 flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15` }}>
-                <svg className="w-4 h-4 sm:w-7 sm:h-7" style={{ color: theme.primary }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+            {WHY_ROSE.map((pillar) => (
+              /* GSAP owns the outer element (the entrance); the tilt owns
+                 the inner one, so the two transforms never fight. */
+              <div key={pillar.title} data-cinematic="why-rose-card" className="h-full">
+                <Tilt3D
+                  max={12}
+                  className="why-rose-tile h-full bg-gray-50 rounded-xl sm:rounded-2xl p-2.5 sm:p-8 border border-gray-100"
+                >
+                  <div data-depth className="tilt-depth-lg">
+                    <div data-cinematic="why-rose-icon" className="w-9 h-9 sm:w-14 sm:h-14 rounded-full mx-auto mb-2 sm:mb-5 flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15`, boxShadow: `0 10px 24px -12px ${theme.primary}80` }}>
+                      <svg className="w-4 h-4 sm:w-7 sm:h-7" style={{ color: theme.primary }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={pillar.icon} />
+                      </svg>
+                    </div>
+                  </div>
+                  <div data-depth className="tilt-depth-sm">
+                    <h3 className="text-[11px] sm:text-lg font-medium text-gray-900 text-center mb-1 sm:mb-3 leading-tight">
+                      {pillar.title}
+                    </h3>
+                    <p className="hidden sm:block text-gray-600 text-sm text-center leading-relaxed">
+                      {pillar.text}
+                    </p>
+                  </div>
+                </Tilt3D>
               </div>
-              <h3 className="text-[11px] sm:text-lg font-medium text-gray-900 text-center mb-1 sm:mb-3 leading-tight">
-                Hand-Selected
-              </h3>
-              <p className="hidden sm:block text-gray-600 text-sm text-center leading-relaxed">
-                Every item is personally chosen and inspected for quality, authenticity, and style.
-              </p>
-            </div>
-
-            {/* Like-New Condition */}
-            <div data-cinematic="why-rose-card" className="bg-gray-50 rounded-xl sm:rounded-2xl p-2.5 sm:p-8 border border-gray-100 hover:shadow-lg transition-shadow duration-300 card-hover-enhanced">
-              <div data-cinematic="why-rose-icon" className="w-9 h-9 sm:w-14 sm:h-14 rounded-full mx-auto mb-2 sm:mb-5 flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15` }}>
-                <svg className="w-4 h-4 sm:w-7 sm:h-7" style={{ color: theme.primary }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                </svg>
-              </div>
-              <h3 className="text-[11px] sm:text-lg font-medium text-gray-900 text-center mb-1 sm:mb-3 leading-tight">
-                Like-New Quality
-              </h3>
-              <p className="hidden sm:block text-gray-600 text-sm text-center leading-relaxed">
-                Premium pieces in excellent condition that look and feel brand new.
-              </p>
-            </div>
-
-            {/* Sustainable Fashion */}
-            <div data-cinematic="why-rose-card" className="bg-gray-50 rounded-xl sm:rounded-2xl p-2.5 sm:p-8 border border-gray-100 hover:shadow-lg transition-shadow duration-300 card-hover-enhanced">
-              <div data-cinematic="why-rose-icon" className="w-9 h-9 sm:w-14 sm:h-14 rounded-full mx-auto mb-2 sm:mb-5 flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15` }}>
-                <svg className="w-4 h-4 sm:w-7 sm:h-7" style={{ color: theme.primary }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-[11px] sm:text-lg font-medium text-gray-900 text-center mb-1 sm:mb-3 leading-tight">
-                Eco-Friendly
-              </h3>
-              <p className="hidden sm:block text-gray-600 text-sm text-center leading-relaxed">
-                Reduce fashion waste and your carbon footprint with every purchase.
-              </p>
-            </div>
-
-            {/* Designer Brands */}
-            <div data-cinematic="why-rose-card" className="bg-gray-50 rounded-xl sm:rounded-2xl p-2.5 sm:p-8 border border-gray-100 hover:shadow-lg transition-shadow duration-300 card-hover-enhanced">
-              <div data-cinematic="why-rose-icon" className="w-9 h-9 sm:w-14 sm:h-14 rounded-full mx-auto mb-2 sm:mb-5 flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15` }}>
-                <svg className="w-4 h-4 sm:w-7 sm:h-7" style={{ color: theme.primary }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                </svg>
-              </div>
-              <h3 className="text-[11px] sm:text-lg font-medium text-gray-900 text-center mb-1 sm:mb-3 leading-tight">
-                Designer Brands
-              </h3>
-              <p className="hidden sm:block text-gray-600 text-sm text-center leading-relaxed">
-                Access luxury fashion at a fraction of the original price.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -1397,8 +1304,8 @@ export default function Home() {
             <div data-cinematic="footer-column">
               <h4 className="text-sm font-bold mb-4 tracking-wider">SHOP</h4>
               <ul className="space-y-3 text-sm">
-                <li><button onClick={() => window.location.href = '/products'} className="text-gray-400 hover:text-white transition-colors">All Products</button></li>
-                <li><button onClick={() => window.location.href = '/products?sort=newest'} className="text-gray-400 hover:text-white transition-colors">New Arrivals</button></li>
+                <li><Link href="/products" className="text-gray-400 hover:text-white transition-colors">All Products</Link></li>
+                <li><Link href="/products?sort=newest" className="text-gray-400 hover:text-white transition-colors">New Arrivals</Link></li>
                 <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Sale</a></li>
               </ul>
             </div>
